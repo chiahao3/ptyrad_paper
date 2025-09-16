@@ -1,0 +1,84 @@
+/home/fs01/cl2696/workspace/ptyrad_paper
+c0004
+Sun Jul 27 20:12:41 EDT 2025
+params_path = 01_params/ptyrad_convergence_simu_tBL_WSe2_p12_6slice.yml
+/home/fs01/cl2696/workspace/ptyrad_paper
+/home/fs01/cl2696/workspace/ptyrad_paper/./02_scripts/run_ptyrad.py:21: DeprecationWarning: The 'prefix_date' argument is deprecated and will be removed by 2025 Aug.Please use 'prefix_time' instead.
+  logger = CustomLogger(
+2025-07-27 20:12:55,138 - ### PtyRAD Logger configuration ###
+2025-07-27 20:12:55,138 - log_file       = 'ptyrad_log.txt'. If log_file = None, no log file will be created.
+2025-07-27 20:12:55,138 - log_dir        = 'auto'. If log_dir = 'auto', then log will be saved to `output_path` or 'logs/'.
+2025-07-27 20:12:55,139 - flush_file     = True. Automatically set to True if `log_file is not None`
+2025-07-27 20:12:55,139 - prefix_time    = True. If true, preset strings ('date', 'time', 'datetime'), or a string of time format, a datetime str is prefixed to the `log_file`.
+2025-07-27 20:12:55,139 - prefix_jobid   = '0'. If not 0, it'll be prefixed to the log file. This is used for hypertune mode with multiple GPUs.
+2025-07-27 20:12:55,139 - append_to_file = True. If true, logs will be appended to the existing file. If false, the log file will be overwritten.
+2025-07-27 20:12:55,139 - show_timestamp = True. If true, the printed information will contain a timestamp.
+2025-07-27 20:12:55,139 -  
+Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2025-07-27 20:12:55,707 - ### Initializing HuggingFace accelerator ###
+2025-07-27 20:12:55,707 - Accelerator.distributed_type = DistributedType.NO
+2025-07-27 20:12:55,707 - Accelerator.num_process      = 1
+2025-07-27 20:12:55,707 - Accelerator.mixed_precision  = no
+2025-07-27 20:12:55,757 - 'accelerate' is available but NOT using distributed mode or mixed precision
+2025-07-27 20:12:55,757 - If you want to utilize 'accelerate' for multiGPU or mixed precision, 
+2025-07-27 20:12:55,757 - Run `accelerate launch --multi_gpu --num_processes=2 --mixed_precision='no' -m ptyrad run <PTYRAD_ARGUMENTS> --gpuid 'acc'` in your terminal
+2025-07-27 20:12:55,757 -  
+2025-07-27 20:12:55,757 - ### System information ###
+2025-07-27 20:12:55,757 - Platform: Linux-4.18.0-553.53.1.el8_10.x86_64-x86_64-with-glibc2.28
+2025-07-27 20:12:55,757 - Operating System: Linux 4.18.0-553.53.1.el8_10.x86_64
+2025-07-27 20:12:55,757 - OS Version: #1 SMP Fri May 23 15:07:49 UTC 2025
+2025-07-27 20:12:55,757 - Machine: x86_64
+2025-07-27 20:12:55,757 - Processor: x86_64
+2025-07-27 20:12:55,758 - Available CPU cores: 4
+2025-07-27 20:12:55,784 - Total Memory: 1007.44 GB
+2025-07-27 20:12:55,784 - Available Memory: 961.35 GB
+2025-07-27 20:12:55,784 -  
+2025-07-27 20:12:55,784 - ### GPU information ###
+2025-07-27 20:12:55,785 - CUDA Available: True
+2025-07-27 20:12:55,785 - CUDA Version: 11.8
+2025-07-27 20:12:55,791 - Available CUDA GPUs: ['NVIDIA A100-SXM4-80GB MIG 2g.20gb']
+2025-07-27 20:12:55,791 - CUDA Compute Capability: ['8.0']
+2025-07-27 20:12:55,791 -   INFO: For torch.compile with Triton, you'll need CUDA GPU with Compute Capability >= 7.0.
+2025-07-27 20:12:55,791 -         In addition, Triton does not directly support Windows.
+2025-07-27 20:12:55,791 -         For Windows users, please follow the instruction and download `triton-windows` from https://github.com/woct0rdho/triton-windows.
+2025-07-27 20:12:55,855 - MIG (Multi-Instance GPU) mode = True
+2025-07-27 20:12:55,855 -   INFO: MIG splits a physical GPU into multiple GPU slices, but multiGPU does not support these MIG slices.
+2025-07-27 20:12:55,855 -         In addition, multiGPU is currently only available on Linux due to the limited NCCL support.
+2025-07-27 20:12:55,855 -       -> If you're doing normal reconstruction/hypertune, you can safely ignore this.
+2025-07-27 20:12:55,855 -       -> If you want to do multiGPU, you must provide multiple 'full' GPUs that are not in MIG mode.
+2025-07-27 20:12:55,855 -  
+2025-07-27 20:12:55,855 - ### Python information ###
+2025-07-27 20:12:55,855 - Python Executable: /home/fs01/cl2696/miniforge3/envs/ptyrad/bin/python
+2025-07-27 20:12:55,855 - Python Version: 3.12.11 | packaged by conda-forge | (main, Jun  4 2025, 14:45:31) [GCC 13.3.0]
+2025-07-27 20:12:55,855 -  
+2025-07-27 20:12:55,855 - ### Packages information ###
+2025-07-27 20:12:55,860 - Numpy Version (metadata): 2.1.2
+2025-07-27 20:12:55,861 - PyTorch Version (metadata): 2.7.1+cu118
+2025-07-27 20:12:55,863 - Optuna Version (metadata): 4.4.0
+2025-07-27 20:12:55,865 - Accelerate Version (metadata): 1.8.1
+2025-07-27 20:12:55,867 - PtyRAD Version (ptyrad/__init__.py): 0.1.0b10
+2025-07-27 20:12:55,867 - PtyRAD is located at: /home/fs01/cl2696/workspace/ptyrad/src/ptyrad/__init__.py
+2025-07-27 20:12:55,867 - WARNING: Version mismatch detected!
+2025-07-27 20:12:55,867 -   Runtime version : 0.1.0b10 (retrieved from current source file: ptyrad/__init__.py)
+2025-07-27 20:12:55,867 -   Metadata version: 0.1.0b9 (recorded during previous `pip/conda install`)
+2025-07-27 20:12:55,867 -   This likely means you downloaded new codes from repo but forgot to update the installed metadata.
+2025-07-27 20:12:55,867 -   This does not affect the code execution because the runtime version of code is always used, but this can lead to misleading version logs.
+2025-07-27 20:12:55,867 -   To fix this, re-run: `pip install -e . --no-deps` at the package root directory.
+2025-07-27 20:12:55,867 -  
+2025-07-27 20:12:55,868 - ### Loading params file ###
+2025-07-27 20:12:55,922 - Success! Loaded .yml file path = 01_params/ptyrad_convergence_simu_tBL_WSe2_p12_6slice.yml
+2025-07-27 20:12:56,372 - validate = True: Filling defaults and validating the params file...
+Traceback (most recent call last):
+  File "/home/fs01/cl2696/workspace/ptyrad_paper/./02_scripts/run_ptyrad.py", line 33, in <module>
+    params = load_params(args.params_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fs01/cl2696/workspace/ptyrad/src/ptyrad/load.py", line 570, in load_params
+    params_dict = PtyRADParams(**params_dict).model_dump()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fs01/cl2696/miniforge3/envs/ptyrad/lib/python3.12/site-packages/pydantic/main.py", line 253, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fs01/cl2696/workspace/ptyrad/src/ptyrad/params/init_params.py", line 636, in validate_meas_params
+    raise FileNotFoundError(f"{info.field_name}: Path '{v}' does not point to a valid file")
+FileNotFoundError: meas_params: Path 'path=PosixPath('data/paper/simu_tBL_WSe2/phonon_temporal_spatial_N16384_dp128.hdf5') key='dp_1e+06' shape=None offset=None gap=None' does not point to a valid file
+Sun Jul 27 20:12:57 EDT 2025

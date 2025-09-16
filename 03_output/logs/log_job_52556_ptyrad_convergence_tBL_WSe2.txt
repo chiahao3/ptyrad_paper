@@ -1,0 +1,741 @@
+/home/fs01/cl2696/workspace/ptyrad_paper
+c0004
+Sun Jul 27 20:28:50 EDT 2025
+params_path = 01_params/ptyrad_convergence_simu_tBL_WSe2_p12_6slice.yml
+/home/fs01/cl2696/workspace/ptyrad_paper
+/home/fs01/cl2696/workspace/ptyrad_paper/./02_scripts/run_ptyrad.py:21: DeprecationWarning: The 'prefix_date' argument is deprecated and will be removed by 2025 Aug.Please use 'prefix_time' instead.
+  logger = CustomLogger(
+2025-07-27 20:28:58,244 - ### PtyRAD Logger configuration ###
+2025-07-27 20:28:58,244 - log_file       = 'ptyrad_log.txt'. If log_file = None, no log file will be created.
+2025-07-27 20:28:58,244 - log_dir        = 'auto'. If log_dir = 'auto', then log will be saved to `output_path` or 'logs/'.
+2025-07-27 20:28:58,244 - flush_file     = True. Automatically set to True if `log_file is not None`
+2025-07-27 20:28:58,244 - prefix_time    = True. If true, preset strings ('date', 'time', 'datetime'), or a string of time format, a datetime str is prefixed to the `log_file`.
+2025-07-27 20:28:58,244 - prefix_jobid   = '0'. If not 0, it'll be prefixed to the log file. This is used for hypertune mode with multiple GPUs.
+2025-07-27 20:28:58,244 - append_to_file = True. If true, logs will be appended to the existing file. If false, the log file will be overwritten.
+2025-07-27 20:28:58,244 - show_timestamp = True. If true, the printed information will contain a timestamp.
+2025-07-27 20:28:58,244 -  
+Detected kernel version 4.18.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+2025-07-27 20:28:58,622 - ### Initializing HuggingFace accelerator ###
+2025-07-27 20:28:58,622 - Accelerator.distributed_type = DistributedType.NO
+2025-07-27 20:28:58,622 - Accelerator.num_process      = 1
+2025-07-27 20:28:58,622 - Accelerator.mixed_precision  = no
+2025-07-27 20:28:58,668 - 'accelerate' is available but NOT using distributed mode or mixed precision
+2025-07-27 20:28:58,668 - If you want to utilize 'accelerate' for multiGPU or mixed precision, 
+2025-07-27 20:28:58,668 - Run `accelerate launch --multi_gpu --num_processes=2 --mixed_precision='no' -m ptyrad run <PTYRAD_ARGUMENTS> --gpuid 'acc'` in your terminal
+2025-07-27 20:28:58,668 -  
+2025-07-27 20:28:58,668 - ### System information ###
+2025-07-27 20:28:58,668 - Platform: Linux-4.18.0-553.53.1.el8_10.x86_64-x86_64-with-glibc2.28
+2025-07-27 20:28:58,668 - Operating System: Linux 4.18.0-553.53.1.el8_10.x86_64
+2025-07-27 20:28:58,668 - OS Version: #1 SMP Fri May 23 15:07:49 UTC 2025
+2025-07-27 20:28:58,668 - Machine: x86_64
+2025-07-27 20:28:58,668 - Processor: x86_64
+2025-07-27 20:28:58,668 - Available CPU cores: 4
+2025-07-27 20:28:58,682 - Total Memory: 1007.44 GB
+2025-07-27 20:28:58,682 - Available Memory: 961.81 GB
+2025-07-27 20:28:58,682 -  
+2025-07-27 20:28:58,682 - ### GPU information ###
+2025-07-27 20:28:58,682 - CUDA Available: True
+2025-07-27 20:28:58,682 - CUDA Version: 11.8
+2025-07-27 20:28:58,686 - Available CUDA GPUs: ['NVIDIA A100-SXM4-80GB MIG 2g.20gb']
+2025-07-27 20:28:58,686 - CUDA Compute Capability: ['8.0']
+2025-07-27 20:28:58,686 -   INFO: For torch.compile with Triton, you'll need CUDA GPU with Compute Capability >= 7.0.
+2025-07-27 20:28:58,686 -         In addition, Triton does not directly support Windows.
+2025-07-27 20:28:58,686 -         For Windows users, please follow the instruction and download `triton-windows` from https://github.com/woct0rdho/triton-windows.
+2025-07-27 20:28:58,752 - MIG (Multi-Instance GPU) mode = True
+2025-07-27 20:28:58,752 -   INFO: MIG splits a physical GPU into multiple GPU slices, but multiGPU does not support these MIG slices.
+2025-07-27 20:28:58,752 -         In addition, multiGPU is currently only available on Linux due to the limited NCCL support.
+2025-07-27 20:28:58,752 -       -> If you're doing normal reconstruction/hypertune, you can safely ignore this.
+2025-07-27 20:28:58,752 -       -> If you want to do multiGPU, you must provide multiple 'full' GPUs that are not in MIG mode.
+2025-07-27 20:28:58,753 -  
+2025-07-27 20:28:58,753 - ### Python information ###
+2025-07-27 20:28:58,753 - Python Executable: /home/fs01/cl2696/miniforge3/envs/ptyrad/bin/python
+2025-07-27 20:28:58,753 - Python Version: 3.12.11 | packaged by conda-forge | (main, Jun  4 2025, 14:45:31) [GCC 13.3.0]
+2025-07-27 20:28:58,753 -  
+2025-07-27 20:28:58,753 - ### Packages information ###
+2025-07-27 20:28:58,756 - Numpy Version (metadata): 2.1.2
+2025-07-27 20:28:58,757 - PyTorch Version (metadata): 2.7.1+cu118
+2025-07-27 20:28:58,758 - Optuna Version (metadata): 4.4.0
+2025-07-27 20:28:58,759 - Accelerate Version (metadata): 1.8.1
+2025-07-27 20:28:58,760 - PtyRAD Version (ptyrad/__init__.py): 0.1.0b10
+2025-07-27 20:28:58,760 - PtyRAD is located at: /home/fs01/cl2696/workspace/ptyrad/src/ptyrad/__init__.py
+2025-07-27 20:28:58,760 - WARNING: Version mismatch detected!
+2025-07-27 20:28:58,760 -   Runtime version : 0.1.0b10 (retrieved from current source file: ptyrad/__init__.py)
+2025-07-27 20:28:58,760 -   Metadata version: 0.1.0b9 (recorded during previous `pip/conda install`)
+2025-07-27 20:28:58,760 -   This likely means you downloaded new codes from repo but forgot to update the installed metadata.
+2025-07-27 20:28:58,760 -   This does not affect the code execution because the runtime version of code is always used, but this can lead to misleading version logs.
+2025-07-27 20:28:58,760 -   To fix this, re-run: `pip install -e . --no-deps` at the package root directory.
+2025-07-27 20:28:58,760 -  
+2025-07-27 20:28:58,760 - ### Loading params file ###
+2025-07-27 20:28:58,801 - Success! Loaded .yml file path = 01_params/ptyrad_convergence_simu_tBL_WSe2_p12_6slice.yml
+2025-07-27 20:28:59,058 - validate = True: Filling defaults and validating the params file...
+2025-07-27 20:28:59,060 - Success! Params file validated and defaults applied.
+2025-07-27 20:28:59,060 -  
+2025-07-27 20:28:59,060 - ### Setting GPU Device ###
+2025-07-27 20:28:59,061 - Selected GPU device: cuda:0 (NVIDIA A100-SXM4-80GB MIG 2g.20gb)
+2025-07-27 20:28:59,061 -  
+2025-07-27 20:28:59,061 - ### Initializing Initializer ###
+2025-07-27 20:28:59,061 - init_params are displayed below:
+2025-07-27 20:28:59,061 -   probe_illum_type: electron
+2025-07-27 20:28:59,061 -   probe_kv: 80.0
+2025-07-27 20:28:59,061 -   probe_conv_angle: 24.9
+2025-07-27 20:28:59,061 -   probe_defocus: 0.0
+2025-07-27 20:28:59,061 -   probe_c3: 0.0
+2025-07-27 20:28:59,061 -   probe_c5: 0.0
+2025-07-27 20:28:59,061 -   beam_kev: None
+2025-07-27 20:28:59,061 -   probe_dRn: None
+2025-07-27 20:28:59,061 -   probe_Rn: None
+2025-07-27 20:28:59,061 -   probe_D_H: None
+2025-07-27 20:28:59,061 -   probe_D_FZP: None
+2025-07-27 20:28:59,061 -   probe_Ls: None
+2025-07-27 20:28:59,061 -   meas_Npix: 128
+2025-07-27 20:28:59,061 -   pos_N_scans: 16384
+2025-07-27 20:28:59,061 -   pos_N_scan_slow: 128
+2025-07-27 20:28:59,062 -   pos_N_scan_fast: 128
+2025-07-27 20:28:59,062 -   pos_scan_step_size: 0.429
+2025-07-27 20:28:59,062 -   meas_calibration: {'mode': 'dx', 'value': 0.1494}
+2025-07-27 20:28:59,062 -   probe_pmode_max: 12
+2025-07-27 20:28:59,062 -   probe_pmode_init_pows: [0.02]
+2025-07-27 20:28:59,062 -   obj_omode_max: 1
+2025-07-27 20:28:59,062 -   obj_omode_init_occu: {'occu_type': 'uniform', 'init_occu': None}
+2025-07-27 20:28:59,062 -   obj_Nlayer: 6
+2025-07-27 20:28:59,062 -   obj_slice_thickness: 2.0
+2025-07-27 20:28:59,062 -   meas_permute: None
+2025-07-27 20:28:59,062 -   meas_reshape: [-1, 128, 128]
+2025-07-27 20:28:59,062 -   meas_flipT: [0, 0, 1]
+2025-07-27 20:28:59,062 -   meas_crop: None
+2025-07-27 20:28:59,062 -   meas_pad: {'mode': None, 'padding_type': 'power', 'target_Npix': 256, 'value': 0.0, 'threshold': 70}
+2025-07-27 20:28:59,062 -   meas_resample: {'mode': None, 'scale_factors': [2.0, 2.0]}
+2025-07-27 20:28:59,062 -   meas_add_source_size: None
+2025-07-27 20:28:59,062 -   meas_add_detector_blur: None
+2025-07-27 20:28:59,062 -   meas_remove_neg_values: {'mode': 'clip_neg', 'value': None, 'force': False}
+2025-07-27 20:28:59,062 -   meas_normalization: {'mode': 'max_at_one', 'value': None}
+2025-07-27 20:28:59,062 -   meas_add_poisson_noise: None
+2025-07-27 20:28:59,062 -   meas_export: None
+2025-07-27 20:28:59,062 -   probe_permute: None
+2025-07-27 20:28:59,062 -   pos_scan_flipT: None
+2025-07-27 20:28:59,062 -   pos_scan_affine: None
+2025-07-27 20:28:59,062 -   pos_scan_rand_std: 0.15
+2025-07-27 20:28:59,062 -   meas_source: file
+2025-07-27 20:28:59,062 -   meas_params: {'path': '00_data/simu_tBL_WSe2/phonon_temporal_spatial_N16384_dp128.hdf5', 'key': 'dp_1e+06', 'shape': None, 'offset': None, 'gap': None}
+2025-07-27 20:28:59,062 -   probe_source: simu
+2025-07-27 20:28:59,062 -   probe_params: None
+2025-07-27 20:28:59,062 -   pos_source: simu
+2025-07-27 20:28:59,062 -   pos_params: None
+2025-07-27 20:28:59,062 -   obj_source: simu
+2025-07-27 20:28:59,062 -   obj_params: None
+2025-07-27 20:28:59,062 -   tilt_source: simu
+2025-07-27 20:28:59,062 -   tilt_params: {'tilt_type': 'all', 'init_tilts': [[0.0, 0.0]]}
+2025-07-27 20:28:59,062 -  
+2025-07-27 20:28:59,062 - ### Initializing cache ###
+2025-07-27 20:28:59,063 - use_cached_obj   = False
+2025-07-27 20:28:59,063 - use_cached_probe = False
+2025-07-27 20:28:59,063 - use_cached_pos   = False
+2025-07-27 20:28:59,063 -  
+2025-07-27 20:28:59,063 - ### Initializing measurements ###
+2025-07-27 20:28:59,063 - Loading measurements from source = 'file'
+2025-07-27 20:28:59,063 - Detected measurement file type = '.hdf5'
+2025-07-27 20:29:00,163 - Success! Loaded .hdf5 file with key = 'dp_1e+06' from path = '00_data/simu_tBL_WSe2/phonon_temporal_spatial_N16384_dp128.hdf5'
+2025-07-27 20:29:00,163 - Imported .hdf5 data shape = (16384, 128, 128)
+2025-07-27 20:29:00,164 - Imported .hdf5 data type = float32
+2025-07-27 20:29:00,292 - Casting measurements dtype to float32 (single precision) for computational efficiency.
+2025-07-27 20:29:00,292 - Imported meausrements shape / dtype = (16384, 128, 128), dtype = float32
+2025-07-27 20:29:00,438 - Imported meausrements int. statistics (min, mean, max) = (0.0000, 0.0255, 1.5220)
+2025-07-27 20:29:00,438 - Reshaping measurements to shape = [-1, 128, 128]
+2025-07-27 20:29:00,438 - Flipping measurements with [flipud, fliplr, transpose] = [0, 0, 1]
+2025-07-27 20:29:00,563 - No negative values found in measurements. Skipping non-neg correction.
+2025-07-27 20:29:00,563 - Normalizing measurements with mode = 'max_at_one' and value = 'None'
+2025-07-27 20:29:00,609 - Normalizing by max of the 2D mean pattern intensity: 0.99999899
+2025-07-27 20:29:01,027 - meausrements int. statistics (min, mean, max) = (0.0000, 0.0255, 1.5220)
+2025-07-27 20:29:01,108 - No negative values found in measurements. Skipping non-neg correction.
+2025-07-27 20:29:01,309 - meausrements int. statistics (min, mean, max) = (0.0000, 0.0255, 1.5220)
+2025-07-27 20:29:01,309 - measurements                      (N, Ky, Kx) = float32, (16384, 128, 128)
+2025-07-27 20:29:01,309 -  
+2025-07-27 20:29:01,309 - ### Setting up calibration ###
+2025-07-27 20:29:01,309 - meas_calibration mode = 'dx', value = 0.1494
+2025-07-27 20:29:01,309 - Using loaded raw averaged measurement (before crop/pad/resample) to fit RBF as a part of the meas calibration
+2025-07-27 20:29:01,310 - Radius of fitted bright field disk (RBF) = 11.17 px with Npix = 128
+2025-07-27 20:29:01,310 - Suggested probe_mask_k radius (RBF*2/Npix) > 0.1745
+2025-07-27 20:29:01,310 - Fitting raw averaged measurement with center, radius, and Gaussian blur std as a sanity check
+2025-07-27 20:29:01,310 - Note that the fitted Gaussian blur std (detector blur) would be affected by overlapping Bragg disks
+2025-07-27 20:29:01,311 - Initial guess: center=(63.50, 63.50), radius=11.17, Gaussian blur std=0.50
+2025-07-27 20:29:01,328 - Final fit: center=(63.50, 63.50), radius=11.17, Gaussian blur std=0.40
+2025-07-27 20:29:01,328 - Using init_params, the inferred RBF (conv_angle / 1e3 * Npix * dx / wavelength) = 11.40 px with Npix = 128
+2025-07-27 20:29:01,328 - dx (real space pixel size of probe and object) set to 0.1494 Ang with Npix = 128
+2025-07-27 20:29:01,329 -  
+2025-07-27 20:29:01,329 - ### Setting init_variables dict ###
+2025-07-27 20:29:01,329 - Derived values given input init_params:
+2025-07-27 20:29:01,329 -   kv          = 80.0 kV
+2025-07-27 20:29:01,329 -   wavelength  = 0.0418 Ang
+2025-07-27 20:29:01,329 -   conv_angle  = 24.9 mrad
+2025-07-27 20:29:01,329 -   Npix        = 128 px
+2025-07-27 20:29:01,329 -   dk          = 0.0523 Ang^-1
+2025-07-27 20:29:01,329 -   kMax        = 3.3467 Ang^-1
+2025-07-27 20:29:01,329 -   da          = 2.1836 mrad
+2025-07-27 20:29:01,329 -   angleMax    = 139.7495 mrad
+2025-07-27 20:29:01,329 -   RBF         = 11.4033 px (Inferred from the given calibration, NOT necessarily from the loaded measurement data)
+2025-07-27 20:29:01,329 -   n_alpha     = 5.6124 (# conv_angle)
+2025-07-27 20:29:01,329 -   dx          = 0.1494 Ang, Nyquist-limited dmin = 2*dx = 0.2988 Ang
+2025-07-27 20:29:01,329 -   Rayleigh-limited resolution  = 1.0230 Ang (0.61*lambda/alpha for focused probe )
+2025-07-27 20:29:01,329 -   Real space probe extent = 19.1232 Ang
+2025-07-27 20:29:01,329 -  
+2025-07-27 20:29:01,329 - ### Initializing probe ###
+2025-07-27 20:29:01,329 - Loading probe from source = 'simu'
+2025-07-27 20:29:01,329 - Using experimental parameters specified by 'init_params' for initial probe simulation.
+2025-07-27 20:29:01,329 - Start simulating STEM probe
+2025-07-27 20:29:01,334 -   kv          = 80.0 kV
+2025-07-27 20:29:01,334 -   wavelength  = 0.0418 Ang
+2025-07-27 20:29:01,334 -   conv_angle  = 24.9 mrad
+2025-07-27 20:29:01,334 -   Npix        = 128 px
+2025-07-27 20:29:01,334 -   dk          = 0.0523 Ang^-1
+2025-07-27 20:29:01,335 -   kMax        = 3.3467 Ang^-1
+2025-07-27 20:29:01,335 -   alpha_max   = 139.7447 mrad
+2025-07-27 20:29:01,335 -   dx          = 0.1494 Ang, Nyquist-limited dmin = 2*dx = 0.2988 Ang
+2025-07-27 20:29:01,335 -   Rayleigh-limited resolution  = 1.0229 Ang (0.61*lambda/alpha for focused probe )
+2025-07-27 20:29:01,335 -   Real space probe extent = 19.1232 Ang
+2025-07-27 20:29:01,335 - Start making mixed-state STEM probe with 12 incoherent probe modes
+2025-07-27 20:29:01,360 - Relative power of probe modes = [0.78 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02]
+2025-07-27 20:29:01,360 - Loaded probe shape = (12, 128, 128), dtype = complex128
+2025-07-27 20:29:01,364 - sum(|probe_data|**2) = 417.45, while meas.mean(0).sum() = 417.45
+2025-07-27 20:29:01,364 - probe                         (pmode, Ny, Nx) = complex64, (12, 128, 128)
+2025-07-27 20:29:01,364 -  
+2025-07-27 20:29:01,364 - ### Initializing probe positions ###
+2025-07-27 20:29:01,364 - Loading probe positions from source = 'simu'
+2025-07-27 20:29:01,364 - Using experimental parameters specified by 'init_params' (dx, scan_step size, N_scan_slow, N_scan_fast) for initial position simulation.
+2025-07-27 20:29:01,364 - Simulating probe positions with dx = 0.1494, scan_step_size = 0.4290, N_scan_fast = 128, N_scan_slow = 128
+2025-07-27 20:29:01,372 - Applying Gaussian distributed random displacement with std = 0.15 px to scan positions
+2025-07-27 20:29:01,375 - crop_pos                                (N,2) = int16, (16384, 2)
+2025-07-27 20:29:01,375 - crop_pos 1st and last px coords (y,x)         = ([50, 50], [414, 414])
+2025-07-27 20:29:01,376 - crop_pos extent (Ang)                         = [54.6804 54.6804]
+2025-07-27 20:29:01,376 - probe_pos_shifts                        (N,2) = float32, (16384, 2)
+2025-07-27 20:29:01,376 -  
+2025-07-27 20:29:01,376 - ### Initializing object ###
+2025-07-27 20:29:01,376 - Loading object from source = 'simu'
+2025-07-27 20:29:01,376 - Using experimental parameters specified by 'init_params' for initial object simulation.
+2025-07-27 20:29:01,450 - object                    (omode, Nz, Ny, Nx) = complex64, (1, 6, 592, 592)
+2025-07-27 20:29:01,450 - object extent                 (Z, Y, X) (Ang) = [12.     88.4448 88.4448]
+2025-07-27 20:29:01,450 -  
+2025-07-27 20:29:01,450 - ### Initializing omode_occu from 'uniform' ###
+2025-07-27 20:29:01,450 - omode_occu                            (omode) = float32, (1,)
+2025-07-27 20:29:01,450 -  
+2025-07-27 20:29:01,450 - ### Initializing H (Fresnel propagator) ###
+2025-07-27 20:29:01,451 - Calculating H with probe_shape = [128. 128.] px, dx = 0.1494 Ang, slice_thickness = 2.0000 Ang, lambd = 0.0418 Ang
+2025-07-27 20:29:01,452 - H                                    (Ky, Kx) = complex64, (128, 128)
+2025-07-27 20:29:01,452 -  
+2025-07-27 20:29:01,452 - ### Initializing obj tilts from = 'simu' ###
+2025-07-27 20:29:01,452 - Initialized obj_tilts with init_tilts = [[0.0, 0.0]] (theta_y, theta_x) mrad
+2025-07-27 20:29:01,452 - obj_tilts                              (N, 2) = float32, (1, 2)
+2025-07-27 20:29:01,452 -  
+2025-07-27 20:29:01,452 - ### Checking consistency between input params with the initialized variables ###
+2025-07-27 20:29:01,452 - Npix, DP measurements, probe, and H shapes are consistent as '128'
+2025-07-27 20:29:01,452 - N_scans, len(meas), N_scan_slow*N_scan_fast, len(crop_pos), and len(probe_pos_shifts) are consistent as '16384'
+2025-07-27 20:29:01,452 - obj.shape[0] is consistent with len(omode_occu) as '1'
+2025-07-27 20:29:01,452 - obj.shape[1] is consistent with Nlayer as '6'
+2025-07-27 20:29:01,454 - crop positions (yx_min=[49 49], yx_max=[543 543]) are well contained inside object canvas (Ny,Nx) = (592, 592).
+2025-07-27 20:29:01,454 - obj_tilts is consistent with either 1 or N_scans
+2025-07-27 20:29:01,454 - Pass the consistency check of initialized variables, initialization is done!
+2025-07-27 20:29:01,454 -  
+2025-07-27 20:29:01,454 - ### Initializing loss function ###
+2025-07-27 20:29:01,454 - Active loss types:
+2025-07-27 20:29:01,454 -   loss_single : {'state': True, 'weight': 1.0, 'dp_pow': 0.5}
+2025-07-27 20:29:01,454 -  
+2025-07-27 20:29:01,454 - ### Initializing constraint function ###
+2025-07-27 20:29:01,454 - Active constraint types:
+2025-07-27 20:29:01,454 -   ortho_pmode : {'freq': 1}
+2025-07-27 20:29:01,454 -   fix_probe_int: {'freq': 1}
+2025-07-27 20:29:01,455 -   obj_rblur   : {'freq': 1, 'obj_type': 'both', 'kernel_size': 5, 'std': 0.4}
+2025-07-27 20:29:01,455 -   obj_zblur   : {'freq': 1, 'obj_type': 'both', 'kernel_size': 5, 'std': 1.0}
+2025-07-27 20:29:01,455 -   obja_thresh : {'freq': 1, 'relax': 0.0, 'thresh': [0.98, 1.02]}
+2025-07-27 20:29:01,455 -  
+2025-07-27 20:29:01,455 - ### Done initializing PtyRADSolver ###
+2025-07-27 20:29:01,455 -  
+2025-07-27 20:29:01,633 - ### Starting the PtyRADSolver in reconstruct mode ###
+2025-07-27 20:29:01,633 -  
+2025-07-27 20:29:01,633 - ### Initializing PtychoAD model ###
+2025-07-27 20:29:01,834 - ### PtychoAD optimizable variables ###
+2025-07-27 20:29:01,834 - obja            : torch.Size([1, 6, 592, 592])    , torch.float32   , device:cuda:0, grad:True , lr:5e-04
+2025-07-27 20:29:01,834 - objp            : torch.Size([1, 6, 592, 592])    , torch.float32   , device:cuda:0, grad:True , lr:5e-04
+2025-07-27 20:29:01,835 - obj_tilts       : torch.Size([1, 2])              , torch.float32   , device:cuda:0, grad:False, lr:0e+00
+2025-07-27 20:29:01,835 - slice_thickness : torch.Size([])                  , torch.float32   , device:cuda:0, grad:False, lr:0e+00
+2025-07-27 20:29:01,835 - probe           : torch.Size([12, 128, 128, 2])   , torch.float32   , device:cuda:0, grad:True , lr:1e-04
+2025-07-27 20:29:01,835 - probe_pos_shifts: torch.Size([16384, 2])          , torch.float32   , device:cuda:0, grad:True , lr:1e-04
+2025-07-27 20:29:01,835 -  
+2025-07-27 20:29:01,835 - ### Optimizable variables statitsics ###
+2025-07-27 20:29:01,835 - Total measurement values  : 268,435,456
+2025-07-27 20:29:01,835 - Total optimizing variables: 4,631,552
+2025-07-27 20:29:01,835 - Overdetermined ratio      : 57.96
+2025-07-27 20:29:01,835 -  
+2025-07-27 20:29:01,835 - ### Model behavior ###
+2025-07-27 20:29:01,835 - Obj preblur               : False
+2025-07-27 20:29:01,835 - Tilt propagator           : False
+2025-07-27 20:29:01,835 - Change slice thickness    : False
+2025-07-27 20:29:01,835 - Sub-px probe shift        : True
+2025-07-27 20:29:01,835 - Detector blur             : False
+2025-07-27 20:29:01,835 - On-the-fly meas padding   : False
+2025-07-27 20:29:01,835 - On-the-fly meas resample  : False
+2025-07-27 20:29:01,835 -  
+2025-07-27 20:29:01,873 - ### Done initializing PtychoAD model ###
+2025-07-27 20:29:01,873 -  
+2025-07-27 20:29:01,873 - ### Creating PyTorch 'Adam' optimizer with configs = {} ###
+2025-07-27 20:29:01,873 -  
+2025-07-27 20:29:01,873 - ### Generating indices, batches, and output_path ###
+2025-07-27 20:29:01,878 - d90 = 31.000 px or 4.631 Ang
+2025-07-27 20:29:01,878 - Selecting indices with the 'full' mode 
+2025-07-27 20:29:02,601 - Generated 1024 'random' groups of ~16 scan positions in 0.002 sec
+2025-07-27 20:29:04,525 - The effective batch size (i.e., how many probe positions are simultaneously used for 1 update of ptychographic parameters) is batch_size * grad_accumulation = 16 * 1 = 16
+2025-07-27 20:29:04,525 - Original recon_dir_affixes = ['default']
+2025-07-27 20:29:04,525 - Expanded recon_dir_affixes = ['indices', 'meas', 'batch', 'pmode', 'omode', 'nlayer', 'lr', 'model', 'constraint', 'loss', 'affine', 'tilt']
+2025-07-27 20:29:04,536 - output_path = '/home/fs01/cl2696/workspace/ptyrad_paper/03_output/simu_tBL_WSe2/20250727_ptyrad_convergence/20250727_full_N16384_dp128_flipT001_random16_p12_1obj_6slice_dz2_plr1e-4_oalr5e-4_oplr5e-4_slr1e-4_orblur0.4_ozblur1.0_oathr0.98_sng1.0_1e6' is generated!
+2025-07-27 20:29:09,162 -  
+2025-07-27 20:29:09,162 - ### Successfully copy 'ptyrad_convergence_simu_tBL_WSe2_p12_6slice.yml' to '/home/fs01/cl2696/workspace/ptyrad_paper/03_output/simu_tBL_WSe2/20250727_ptyrad_convergence/20250727_full_N16384_dp128_flipT001_random16_p12_1obj_6slice_dz2_plr1e-4_oalr5e-4_oplr5e-4_slr1e-4_orblur0.4_ozblur1.0_oathr0.98_sng1.0_1e6' ###
+2025-07-27 20:29:09,162 -  
+2025-07-27 20:29:09,163 - ### Log file is flushed (created) as /home/fs01/cl2696/workspace/ptyrad_paper/03_output/simu_tBL_WSe2/20250727_ptyrad_convergence/20250727_full_N16384_dp128_flipT001_random16_p12_1obj_6slice_dz2_plr1e-4_oalr5e-4_oplr5e-4_slr1e-4_orblur0.4_ozblur1.0_oathr0.98_sng1.0_1e6/20250727_ptyrad_log.txt ###
+2025-07-27 20:29:09,163 -  
+2025-07-27 20:29:09,164 - ### Setting PyTorch compiler with {'fullgraph': False, 'dynamic': None, 'backend': 'inductor', 'mode': 'default', 'options': None, 'disable': False} ###
+2025-07-27 20:29:09,164 -  
+2025-07-27 20:29:10,255 - ### Start the PtyRAD iterative ptycho reconstruction ###
+2025-07-27 20:29:10,504 - Iter: 1, obja.requires_grad = True
+2025-07-27 20:29:10,504 - Iter: 1, objp.requires_grad = True
+2025-07-27 20:29:10,504 - Iter: 1, obj_tilts.requires_grad = False
+2025-07-27 20:29:10,504 - Iter: 1, slice_thickness.requires_grad = False
+2025-07-27 20:29:10,504 - Iter: 1, probe.requires_grad = True
+2025-07-27 20:29:10,505 - Iter: 1, probe_pos_shifts.requires_grad = True
+W0727 20:29:21.337000 690670 site-packages/torch/_logging/_internal.py:1130] [18/0] Profiler function <class 'torch.autograd.profiler.record_function'> will be ignored
+2025-07-27 20:29:22,261 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 11.701 sec
+2025-07-27 20:29:26,172 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:29:30,090 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:29:34,003 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:29:37,938 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:29:41,887 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:29:46,323 - Apply ortho pmode constraint at iter 1, relative pmode power = [0.744 0.035 0.032 0.028 0.025 0.024 0.023 0.021 0.02  0.017 0.016 0.014], probe int sum = 447.3027
+2025-07-27 20:29:46,325 - Apply fix probe int constraint at iter 1, probe int sum = 417.4537
+2025-07-27 20:29:46,337 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 1
+2025-07-27 20:29:46,338 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 1
+2025-07-27 20:29:46,682 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 1
+2025-07-27 20:29:46,683 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 1
+2025-07-27 20:29:46,684 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 1
+2025-07-27 20:29:46,685 - Iter: 1, Total Loss: 0.6345, loss_single: 0.6345, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 36.249 sec
+2025-07-27 20:29:46,685 -  
+2025-07-27 20:29:46,853 - Saving summary figures for iter 1
+2025-07-27 20:29:51,654 - Iter: 2, obja.requires_grad = True
+2025-07-27 20:29:51,654 - Iter: 2, objp.requires_grad = True
+2025-07-27 20:29:51,654 - Iter: 2, obj_tilts.requires_grad = False
+2025-07-27 20:29:51,654 - Iter: 2, slice_thickness.requires_grad = False
+2025-07-27 20:29:51,654 - Iter: 2, probe.requires_grad = True
+2025-07-27 20:29:51,654 - Iter: 2, probe_pos_shifts.requires_grad = True
+2025-07-27 20:29:51,674 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:29:55,648 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:29:59,659 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:30:03,639 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:30:07,637 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.020 sec
+2025-07-27 20:30:11,640 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:30:11,642 - Apply ortho pmode constraint at iter 2, relative pmode power = [0.717 0.04  0.037 0.032 0.028 0.026 0.025 0.023 0.021 0.018 0.018 0.015], probe int sum = 437.2767
+2025-07-27 20:30:11,642 - Apply fix probe int constraint at iter 2, probe int sum = 417.4538
+2025-07-27 20:30:11,643 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 2
+2025-07-27 20:30:11,643 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 2
+2025-07-27 20:30:11,644 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 2
+2025-07-27 20:30:11,645 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 2
+2025-07-27 20:30:11,646 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 2
+2025-07-27 20:30:11,647 - Iter: 2, Total Loss: 0.4854, loss_single: 0.4854, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 20.332 sec
+2025-07-27 20:30:11,647 -  
+2025-07-27 20:30:11,806 - Saving summary figures for iter 2
+2025-07-27 20:30:16,598 - Iter: 3, obja.requires_grad = True
+2025-07-27 20:30:16,599 - Iter: 3, objp.requires_grad = True
+2025-07-27 20:30:16,599 - Iter: 3, obj_tilts.requires_grad = False
+2025-07-27 20:30:16,599 - Iter: 3, slice_thickness.requires_grad = False
+2025-07-27 20:30:16,599 - Iter: 3, probe.requires_grad = True
+2025-07-27 20:30:16,599 - Iter: 3, probe_pos_shifts.requires_grad = True
+2025-07-27 20:30:16,621 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:30:20,646 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:30:24,619 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:30:28,568 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:30:32,545 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.020 sec
+2025-07-27 20:30:36,515 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:30:36,518 - Apply ortho pmode constraint at iter 3, relative pmode power = [0.68  0.049 0.044 0.037 0.032 0.028 0.027 0.025 0.023 0.02  0.019 0.016], probe int sum = 437.2809
+2025-07-27 20:30:36,518 - Apply fix probe int constraint at iter 3, probe int sum = 417.4536
+2025-07-27 20:30:36,519 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 3
+2025-07-27 20:30:36,519 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 3
+2025-07-27 20:30:36,520 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 3
+2025-07-27 20:30:36,521 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 3
+2025-07-27 20:30:36,522 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 3
+2025-07-27 20:30:36,523 - Iter: 3, Total Loss: 0.4754, loss_single: 0.4754, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.925 sec
+2025-07-27 20:30:36,523 -  
+2025-07-27 20:30:36,703 - Saving summary figures for iter 3
+2025-07-27 20:30:41,773 - Iter: 4, obja.requires_grad = True
+2025-07-27 20:30:41,774 - Iter: 4, objp.requires_grad = True
+2025-07-27 20:30:41,774 - Iter: 4, obj_tilts.requires_grad = False
+2025-07-27 20:30:41,774 - Iter: 4, slice_thickness.requires_grad = False
+2025-07-27 20:30:41,774 - Iter: 4, probe.requires_grad = True
+2025-07-27 20:30:41,774 - Iter: 4, probe_pos_shifts.requires_grad = True
+2025-07-27 20:30:41,797 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.022 sec
+2025-07-27 20:30:45,774 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:30:49,748 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:30:53,707 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:30:57,685 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:31:01,682 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:31:01,685 - Apply ortho pmode constraint at iter 4, relative pmode power = [0.631 0.059 0.054 0.043 0.037 0.032 0.031 0.028 0.025 0.024 0.02  0.018], probe int sum = 441.2080
+2025-07-27 20:31:01,685 - Apply fix probe int constraint at iter 4, probe int sum = 417.4536
+2025-07-27 20:31:01,686 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 4
+2025-07-27 20:31:01,687 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 4
+2025-07-27 20:31:01,688 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 4
+2025-07-27 20:31:01,689 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 4
+2025-07-27 20:31:01,689 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 4
+2025-07-27 20:31:01,691 - Iter: 4, Total Loss: 0.4675, loss_single: 0.4675, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.917 sec
+2025-07-27 20:31:01,691 -  
+2025-07-27 20:31:01,891 - Saving summary figures for iter 4
+2025-07-27 20:31:06,804 - Iter: 5, obja.requires_grad = True
+2025-07-27 20:31:06,804 - Iter: 5, objp.requires_grad = True
+2025-07-27 20:31:06,804 - Iter: 5, obj_tilts.requires_grad = False
+2025-07-27 20:31:06,804 - Iter: 5, slice_thickness.requires_grad = False
+2025-07-27 20:31:06,804 - Iter: 5, probe.requires_grad = True
+2025-07-27 20:31:06,804 - Iter: 5, probe_pos_shifts.requires_grad = True
+2025-07-27 20:31:06,827 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.022 sec
+2025-07-27 20:31:10,772 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:31:14,754 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:31:18,727 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:31:22,700 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:31:26,705 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:31:26,708 - Apply ortho pmode constraint at iter 5, relative pmode power = [0.582 0.068 0.064 0.049 0.042 0.037 0.034 0.03  0.027 0.026 0.022 0.019], probe int sum = 442.4573
+2025-07-27 20:31:26,709 - Apply fix probe int constraint at iter 5, probe int sum = 417.4537
+2025-07-27 20:31:26,709 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 5
+2025-07-27 20:31:26,710 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 5
+2025-07-27 20:31:26,711 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 5
+2025-07-27 20:31:26,713 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 5
+2025-07-27 20:31:26,713 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 5
+2025-07-27 20:31:26,715 - Iter: 5, Total Loss: 0.4609, loss_single: 0.4609, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.910 sec
+2025-07-27 20:31:26,715 -  
+2025-07-27 20:31:26,924 - Saving summary figures for iter 5
+2025-07-27 20:31:32,174 - Iter: 6, obja.requires_grad = True
+2025-07-27 20:31:32,174 - Iter: 6, objp.requires_grad = True
+2025-07-27 20:31:32,174 - Iter: 6, obj_tilts.requires_grad = False
+2025-07-27 20:31:32,174 - Iter: 6, slice_thickness.requires_grad = False
+2025-07-27 20:31:32,174 - Iter: 6, probe.requires_grad = True
+2025-07-27 20:31:32,174 - Iter: 6, probe_pos_shifts.requires_grad = True
+2025-07-27 20:31:32,196 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:31:36,163 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:31:40,135 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:31:44,093 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:31:48,066 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:31:52,019 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:31:52,021 - Apply ortho pmode constraint at iter 6, relative pmode power = [0.542 0.076 0.072 0.055 0.046 0.041 0.037 0.033 0.03  0.027 0.023 0.019], probe int sum = 439.7856
+2025-07-27 20:31:52,022 - Apply fix probe int constraint at iter 6, probe int sum = 417.4537
+2025-07-27 20:31:52,023 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 6
+2025-07-27 20:31:52,023 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 6
+2025-07-27 20:31:52,024 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 6
+2025-07-27 20:31:52,025 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 6
+2025-07-27 20:31:52,025 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 6
+2025-07-27 20:31:52,027 - Iter: 6, Total Loss: 0.4564, loss_single: 0.4564, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.852 sec
+2025-07-27 20:31:52,027 -  
+2025-07-27 20:31:52,217 - Saving summary figures for iter 6
+2025-07-27 20:31:57,760 - Iter: 7, obja.requires_grad = True
+2025-07-27 20:31:57,760 - Iter: 7, objp.requires_grad = True
+2025-07-27 20:31:57,760 - Iter: 7, obj_tilts.requires_grad = False
+2025-07-27 20:31:57,760 - Iter: 7, slice_thickness.requires_grad = False
+2025-07-27 20:31:57,760 - Iter: 7, probe.requires_grad = True
+2025-07-27 20:31:57,760 - Iter: 7, probe_pos_shifts.requires_grad = True
+2025-07-27 20:31:57,782 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:32:01,776 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:32:05,748 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:32:09,702 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:32:13,695 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:32:17,678 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:32:17,680 - Apply ortho pmode constraint at iter 7, relative pmode power = [0.512 0.081 0.077 0.06  0.05  0.044 0.039 0.035 0.031 0.028 0.025 0.02 ], probe int sum = 435.2961
+2025-07-27 20:32:17,680 - Apply fix probe int constraint at iter 7, probe int sum = 417.4537
+2025-07-27 20:32:17,681 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 7
+2025-07-27 20:32:17,682 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 7
+2025-07-27 20:32:17,683 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 7
+2025-07-27 20:32:17,684 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 7
+2025-07-27 20:32:17,684 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 7
+2025-07-27 20:32:17,685 - Iter: 7, Total Loss: 0.4534, loss_single: 0.4534, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.925 sec
+2025-07-27 20:32:17,685 -  
+2025-07-27 20:32:17,835 - Saving summary figures for iter 7
+2025-07-27 20:32:22,399 - Iter: 8, obja.requires_grad = True
+2025-07-27 20:32:22,399 - Iter: 8, objp.requires_grad = True
+2025-07-27 20:32:22,399 - Iter: 8, obj_tilts.requires_grad = False
+2025-07-27 20:32:22,399 - Iter: 8, slice_thickness.requires_grad = False
+2025-07-27 20:32:22,399 - Iter: 8, probe.requires_grad = True
+2025-07-27 20:32:22,399 - Iter: 8, probe_pos_shifts.requires_grad = True
+2025-07-27 20:32:22,419 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:32:26,384 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.020 sec
+2025-07-27 20:32:30,365 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:32:34,318 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:32:38,295 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:32:42,285 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.020 sec
+2025-07-27 20:32:42,288 - Apply ortho pmode constraint at iter 8, relative pmode power = [0.488 0.084 0.08  0.064 0.053 0.046 0.041 0.037 0.033 0.029 0.026 0.02 ], probe int sum = 431.2228
+2025-07-27 20:32:42,288 - Apply fix probe int constraint at iter 8, probe int sum = 417.4537
+2025-07-27 20:32:42,289 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 8
+2025-07-27 20:32:42,289 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 8
+2025-07-27 20:32:42,291 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 8
+2025-07-27 20:32:42,292 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 8
+2025-07-27 20:32:42,292 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 8
+2025-07-27 20:32:42,294 - Iter: 8, Total Loss: 0.4514, loss_single: 0.4514, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.894 sec
+2025-07-27 20:32:42,294 -  
+2025-07-27 20:32:42,461 - Saving summary figures for iter 8
+2025-07-27 20:32:47,429 - Iter: 9, obja.requires_grad = True
+2025-07-27 20:32:47,430 - Iter: 9, objp.requires_grad = True
+2025-07-27 20:32:47,430 - Iter: 9, obj_tilts.requires_grad = False
+2025-07-27 20:32:47,430 - Iter: 9, slice_thickness.requires_grad = False
+2025-07-27 20:32:47,430 - Iter: 9, probe.requires_grad = True
+2025-07-27 20:32:47,430 - Iter: 9, probe_pos_shifts.requires_grad = True
+2025-07-27 20:32:47,453 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:32:51,398 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:32:55,355 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:32:59,277 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:33:03,227 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:33:07,176 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:33:07,179 - Apply ortho pmode constraint at iter 9, relative pmode power = [0.469 0.086 0.082 0.067 0.055 0.048 0.042 0.039 0.035 0.03  0.027 0.021], probe int sum = 428.2743
+2025-07-27 20:33:07,179 - Apply fix probe int constraint at iter 9, probe int sum = 417.4537
+2025-07-27 20:33:07,180 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 9
+2025-07-27 20:33:07,180 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 9
+2025-07-27 20:33:07,182 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 9
+2025-07-27 20:33:07,183 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 9
+2025-07-27 20:33:07,183 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 9
+2025-07-27 20:33:07,185 - Iter: 9, Total Loss: 0.4499, loss_single: 0.4499, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.755 sec
+2025-07-27 20:33:07,185 -  
+2025-07-27 20:33:07,381 - Saving summary figures for iter 9
+2025-07-27 20:33:12,117 - Iter: 10, obja.requires_grad = True
+2025-07-27 20:33:12,117 - Iter: 10, objp.requires_grad = True
+2025-07-27 20:33:12,117 - Iter: 10, obj_tilts.requires_grad = False
+2025-07-27 20:33:12,117 - Iter: 10, slice_thickness.requires_grad = False
+2025-07-27 20:33:12,117 - Iter: 10, probe.requires_grad = True
+2025-07-27 20:33:12,117 - Iter: 10, probe_pos_shifts.requires_grad = True
+2025-07-27 20:33:12,139 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:33:16,073 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:33:20,015 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:33:23,956 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:33:27,909 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:33:31,871 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:33:31,874 - Apply ortho pmode constraint at iter 10, relative pmode power = [0.451 0.087 0.083 0.069 0.058 0.051 0.044 0.041 0.036 0.031 0.028 0.021], probe int sum = 426.3654
+2025-07-27 20:33:31,875 - Apply fix probe int constraint at iter 10, probe int sum = 417.4537
+2025-07-27 20:33:31,876 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 10
+2025-07-27 20:33:31,876 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 10
+2025-07-27 20:33:31,878 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 10
+2025-07-27 20:33:31,879 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 10
+2025-07-27 20:33:31,880 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 10
+2025-07-27 20:33:31,881 - Iter: 10, Total Loss: 0.4486, loss_single: 0.4486, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.763 sec
+2025-07-27 20:33:31,881 -  
+2025-07-27 20:33:32,054 - Saving summary figures for iter 10
+2025-07-27 20:33:36,924 - Iter: 11, obja.requires_grad = True
+2025-07-27 20:33:36,924 - Iter: 11, objp.requires_grad = True
+2025-07-27 20:33:36,924 - Iter: 11, obj_tilts.requires_grad = False
+2025-07-27 20:33:36,924 - Iter: 11, slice_thickness.requires_grad = False
+2025-07-27 20:33:36,924 - Iter: 11, probe.requires_grad = True
+2025-07-27 20:33:36,924 - Iter: 11, probe_pos_shifts.requires_grad = True
+2025-07-27 20:33:36,947 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:33:40,890 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.020 sec
+2025-07-27 20:33:44,845 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:33:48,793 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.020 sec
+2025-07-27 20:33:52,750 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:33:56,706 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:33:56,708 - Apply ortho pmode constraint at iter 11, relative pmode power = [0.436 0.088 0.084 0.072 0.061 0.053 0.045 0.042 0.037 0.031 0.029 0.022], probe int sum = 425.1925
+2025-07-27 20:33:56,709 - Apply fix probe int constraint at iter 11, probe int sum = 417.4537
+2025-07-27 20:33:56,710 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 11
+2025-07-27 20:33:56,710 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 11
+2025-07-27 20:33:56,712 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 11
+2025-07-27 20:33:56,713 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 11
+2025-07-27 20:33:56,714 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 11
+2025-07-27 20:33:56,715 - Iter: 11, Total Loss: 0.4476, loss_single: 0.4476, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.790 sec
+2025-07-27 20:33:56,715 -  
+2025-07-27 20:33:56,911 - Saving summary figures for iter 11
+2025-07-27 20:34:01,754 - Iter: 12, obja.requires_grad = True
+2025-07-27 20:34:01,755 - Iter: 12, objp.requires_grad = True
+2025-07-27 20:34:01,755 - Iter: 12, obj_tilts.requires_grad = False
+2025-07-27 20:34:01,755 - Iter: 12, slice_thickness.requires_grad = False
+2025-07-27 20:34:01,755 - Iter: 12, probe.requires_grad = True
+2025-07-27 20:34:01,755 - Iter: 12, probe_pos_shifts.requires_grad = True
+2025-07-27 20:34:01,775 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:34:05,722 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:34:09,686 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:34:13,619 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:34:17,581 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:34:21,541 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:34:21,543 - Apply ortho pmode constraint at iter 12, relative pmode power = [0.422 0.089 0.085 0.074 0.063 0.055 0.047 0.042 0.038 0.032 0.03  0.022], probe int sum = 424.2368
+2025-07-27 20:34:21,543 - Apply fix probe int constraint at iter 12, probe int sum = 417.4537
+2025-07-27 20:34:21,548 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 12
+2025-07-27 20:34:21,549 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 12
+2025-07-27 20:34:21,552 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 12
+2025-07-27 20:34:21,553 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 12
+2025-07-27 20:34:21,554 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 12
+2025-07-27 20:34:21,556 - Iter: 12, Total Loss: 0.4467, loss_single: 0.4467, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.800 sec
+2025-07-27 20:34:21,556 -  
+2025-07-27 20:34:21,738 - Saving summary figures for iter 12
+2025-07-27 20:34:26,741 - Iter: 13, obja.requires_grad = True
+2025-07-27 20:34:26,741 - Iter: 13, objp.requires_grad = True
+2025-07-27 20:34:26,742 - Iter: 13, obj_tilts.requires_grad = False
+2025-07-27 20:34:26,742 - Iter: 13, slice_thickness.requires_grad = False
+2025-07-27 20:34:26,742 - Iter: 13, probe.requires_grad = True
+2025-07-27 20:34:26,742 - Iter: 13, probe_pos_shifts.requires_grad = True
+2025-07-27 20:34:26,764 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:34:30,700 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:34:34,657 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:34:38,593 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:34:42,551 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:34:46,512 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:34:46,515 - Apply ortho pmode constraint at iter 13, relative pmode power = [0.411 0.09  0.086 0.077 0.065 0.057 0.048 0.042 0.038 0.032 0.031 0.023], probe int sum = 423.4110
+2025-07-27 20:34:46,515 - Apply fix probe int constraint at iter 13, probe int sum = 417.4537
+2025-07-27 20:34:46,516 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 13
+2025-07-27 20:34:46,517 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 13
+2025-07-27 20:34:46,518 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 13
+2025-07-27 20:34:46,519 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 13
+2025-07-27 20:34:46,520 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 13
+2025-07-27 20:34:46,521 - Iter: 13, Total Loss: 0.4460, loss_single: 0.4460, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.779 sec
+2025-07-27 20:34:46,521 -  
+2025-07-27 20:34:46,688 - Saving summary figures for iter 13
+2025-07-27 20:34:51,565 - Iter: 14, obja.requires_grad = True
+2025-07-27 20:34:51,565 - Iter: 14, objp.requires_grad = True
+2025-07-27 20:34:51,565 - Iter: 14, obj_tilts.requires_grad = False
+2025-07-27 20:34:51,565 - Iter: 14, slice_thickness.requires_grad = False
+2025-07-27 20:34:51,566 - Iter: 14, probe.requires_grad = True
+2025-07-27 20:34:51,566 - Iter: 14, probe_pos_shifts.requires_grad = True
+2025-07-27 20:34:51,587 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:34:55,540 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:34:59,503 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:35:03,447 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:35:07,413 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:35:11,370 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:35:11,373 - Apply ortho pmode constraint at iter 14, relative pmode power = [0.401 0.092 0.086 0.079 0.066 0.059 0.049 0.042 0.039 0.032 0.031 0.023], probe int sum = 422.5291
+2025-07-27 20:35:11,374 - Apply fix probe int constraint at iter 14, probe int sum = 417.4537
+2025-07-27 20:35:11,375 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 14
+2025-07-27 20:35:11,375 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 14
+2025-07-27 20:35:11,376 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 14
+2025-07-27 20:35:11,378 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 14
+2025-07-27 20:35:11,378 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 14
+2025-07-27 20:35:11,380 - Iter: 14, Total Loss: 0.4454, loss_single: 0.4454, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.813 sec
+2025-07-27 20:35:11,380 -  
+2025-07-27 20:35:11,569 - Saving summary figures for iter 14
+2025-07-27 20:35:16,448 - Iter: 15, obja.requires_grad = True
+2025-07-27 20:35:16,448 - Iter: 15, objp.requires_grad = True
+2025-07-27 20:35:16,448 - Iter: 15, obj_tilts.requires_grad = False
+2025-07-27 20:35:16,448 - Iter: 15, slice_thickness.requires_grad = False
+2025-07-27 20:35:16,448 - Iter: 15, probe.requires_grad = True
+2025-07-27 20:35:16,448 - Iter: 15, probe_pos_shifts.requires_grad = True
+2025-07-27 20:35:16,468 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.019 sec
+2025-07-27 20:35:20,404 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:35:24,368 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:35:28,301 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:35:32,646 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:35:36,591 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:35:36,593 - Apply ortho pmode constraint at iter 15, relative pmode power = [0.394 0.093 0.087 0.082 0.067 0.06  0.05  0.042 0.039 0.033 0.031 0.023], probe int sum = 421.6945
+2025-07-27 20:35:36,594 - Apply fix probe int constraint at iter 15, probe int sum = 417.4537
+2025-07-27 20:35:36,595 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 15
+2025-07-27 20:35:36,596 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 15
+2025-07-27 20:35:36,597 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 15
+2025-07-27 20:35:36,598 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 15
+2025-07-27 20:35:36,598 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 15
+2025-07-27 20:35:36,600 - Iter: 15, Total Loss: 0.4450, loss_single: 0.4450, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 20.151 sec
+2025-07-27 20:35:36,600 -  
+2025-07-27 20:35:36,793 - Saving summary figures for iter 15
+2025-07-27 20:35:41,611 - Iter: 16, obja.requires_grad = True
+2025-07-27 20:35:41,611 - Iter: 16, objp.requires_grad = True
+2025-07-27 20:35:41,611 - Iter: 16, obj_tilts.requires_grad = False
+2025-07-27 20:35:41,611 - Iter: 16, slice_thickness.requires_grad = False
+2025-07-27 20:35:41,611 - Iter: 16, probe.requires_grad = True
+2025-07-27 20:35:41,611 - Iter: 16, probe_pos_shifts.requires_grad = True
+2025-07-27 20:35:41,632 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:35:45,603 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:35:49,610 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:35:53,565 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.020 sec
+2025-07-27 20:35:57,536 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:36:01,502 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:36:01,504 - Apply ortho pmode constraint at iter 16, relative pmode power = [0.388 0.094 0.088 0.084 0.067 0.061 0.05  0.042 0.039 0.033 0.031 0.023], probe int sum = 420.9325
+2025-07-27 20:36:01,504 - Apply fix probe int constraint at iter 16, probe int sum = 417.4537
+2025-07-27 20:36:01,505 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 16
+2025-07-27 20:36:01,505 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 16
+2025-07-27 20:36:01,506 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 16
+2025-07-27 20:36:01,507 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 16
+2025-07-27 20:36:01,508 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 16
+2025-07-27 20:36:01,509 - Iter: 16, Total Loss: 0.4447, loss_single: 0.4447, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.898 sec
+2025-07-27 20:36:01,509 -  
+2025-07-27 20:36:01,683 - Saving summary figures for iter 16
+2025-07-27 20:36:06,147 - Iter: 17, obja.requires_grad = True
+2025-07-27 20:36:06,147 - Iter: 17, objp.requires_grad = True
+2025-07-27 20:36:06,147 - Iter: 17, obj_tilts.requires_grad = False
+2025-07-27 20:36:06,147 - Iter: 17, slice_thickness.requires_grad = False
+2025-07-27 20:36:06,147 - Iter: 17, probe.requires_grad = True
+2025-07-27 20:36:06,147 - Iter: 17, probe_pos_shifts.requires_grad = True
+2025-07-27 20:36:06,168 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.020 sec
+2025-07-27 20:36:10,115 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:36:14,114 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:36:18,096 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:36:22,072 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:36:26,018 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:36:26,021 - Apply ortho pmode constraint at iter 17, relative pmode power = [0.383 0.095 0.088 0.086 0.067 0.062 0.05  0.042 0.038 0.033 0.03  0.024], probe int sum = 420.2804
+2025-07-27 20:36:26,021 - Apply fix probe int constraint at iter 17, probe int sum = 417.4538
+2025-07-27 20:36:26,022 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 17
+2025-07-27 20:36:26,023 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 17
+2025-07-27 20:36:26,024 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 17
+2025-07-27 20:36:26,025 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 17
+2025-07-27 20:36:26,025 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 17
+2025-07-27 20:36:26,027 - Iter: 17, Total Loss: 0.4444, loss_single: 0.4444, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.879 sec
+2025-07-27 20:36:26,027 -  
+2025-07-27 20:36:26,212 - Saving summary figures for iter 17
+2025-07-27 20:36:31,194 - Iter: 18, obja.requires_grad = True
+2025-07-27 20:36:31,194 - Iter: 18, objp.requires_grad = True
+2025-07-27 20:36:31,194 - Iter: 18, obj_tilts.requires_grad = False
+2025-07-27 20:36:31,194 - Iter: 18, slice_thickness.requires_grad = False
+2025-07-27 20:36:31,194 - Iter: 18, probe.requires_grad = True
+2025-07-27 20:36:31,194 - Iter: 18, probe_pos_shifts.requires_grad = True
+2025-07-27 20:36:31,217 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.022 sec
+2025-07-27 20:36:35,150 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:36:39,109 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:36:43,038 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:36:46,992 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:36:50,940 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:36:50,942 - Apply ortho pmode constraint at iter 18, relative pmode power = [0.38  0.096 0.089 0.088 0.067 0.062 0.05  0.042 0.038 0.033 0.03  0.024], probe int sum = 419.8430
+2025-07-27 20:36:50,942 - Apply fix probe int constraint at iter 18, probe int sum = 417.4538
+2025-07-27 20:36:50,943 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 18
+2025-07-27 20:36:50,943 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 18
+2025-07-27 20:36:50,944 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 18
+2025-07-27 20:36:50,945 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 18
+2025-07-27 20:36:50,945 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 18
+2025-07-27 20:36:50,947 - Iter: 18, Total Loss: 0.4442, loss_single: 0.4442, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.754 sec
+2025-07-27 20:36:50,947 -  
+2025-07-27 20:36:51,131 - Saving summary figures for iter 18
+2025-07-27 20:36:56,011 - Iter: 19, obja.requires_grad = True
+2025-07-27 20:36:56,011 - Iter: 19, objp.requires_grad = True
+2025-07-27 20:36:56,011 - Iter: 19, obj_tilts.requires_grad = False
+2025-07-27 20:36:56,011 - Iter: 19, slice_thickness.requires_grad = False
+2025-07-27 20:36:56,011 - Iter: 19, probe.requires_grad = True
+2025-07-27 20:36:56,011 - Iter: 19, probe_pos_shifts.requires_grad = True
+2025-07-27 20:36:56,033 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:36:59,967 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:37:03,914 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:37:07,842 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:37:11,790 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:37:15,753 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:37:15,756 - Apply ortho pmode constraint at iter 19, relative pmode power = [0.377 0.097 0.09  0.089 0.067 0.063 0.05  0.042 0.038 0.033 0.03  0.024], probe int sum = 419.3931
+2025-07-27 20:37:15,756 - Apply fix probe int constraint at iter 19, probe int sum = 417.4538
+2025-07-27 20:37:15,757 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 19
+2025-07-27 20:37:15,758 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 19
+2025-07-27 20:37:15,759 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 19
+2025-07-27 20:37:15,760 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 19
+2025-07-27 20:37:15,760 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 19
+2025-07-27 20:37:15,762 - Iter: 19, Total Loss: 0.4441, loss_single: 0.4441, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.750 sec
+2025-07-27 20:37:15,762 -  
+2025-07-27 20:37:15,924 - Saving summary figures for iter 19
+2025-07-27 20:37:20,729 - Iter: 20, obja.requires_grad = True
+2025-07-27 20:37:20,729 - Iter: 20, objp.requires_grad = True
+2025-07-27 20:37:20,730 - Iter: 20, obj_tilts.requires_grad = False
+2025-07-27 20:37:20,730 - Iter: 20, slice_thickness.requires_grad = False
+2025-07-27 20:37:20,730 - Iter: 20, probe.requires_grad = True
+2025-07-27 20:37:20,730 - Iter: 20, probe_pos_shifts.requires_grad = True
+2025-07-27 20:37:20,751 - Done batch 1 with 16 indices ([2166, 7606, 10292, 6699, 4940]...) in 0.021 sec
+2025-07-27 20:37:24,688 - Done batch 205 with 16 indices ([15288, 54, 2536, 1854, 14513]...) in 0.019 sec
+2025-07-27 20:37:28,638 - Done batch 410 with 16 indices ([14628, 10543, 13543, 6736, 2317]...) in 0.019 sec
+2025-07-27 20:37:32,570 - Done batch 614 with 16 indices ([783, 12710, 15981, 6562, 11160]...) in 0.019 sec
+2025-07-27 20:37:36,527 - Done batch 819 with 16 indices ([502, 7381, 11849, 2274, 3742]...) in 0.019 sec
+2025-07-27 20:37:40,474 - Done batch 1024 with 16 indices ([11226, 15420, 16097, 8273, 12569]...) in 0.019 sec
+2025-07-27 20:37:40,477 - Apply ortho pmode constraint at iter 20, relative pmode power = [0.375 0.098 0.092 0.089 0.067 0.063 0.05  0.042 0.037 0.033 0.03  0.024], probe int sum = 419.1059
+2025-07-27 20:37:40,478 - Apply fix probe int constraint at iter 20, probe int sum = 417.4537
+2025-07-27 20:37:40,479 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on obja at iter 20
+2025-07-27 20:37:40,479 - Apply lateral (y,x) Gaussian blur with std = 0.4 px on objp at iter 20
+2025-07-27 20:37:40,480 - Apply z-direction Gaussian blur with std = 1.0 px on obja at iter 20
+2025-07-27 20:37:40,482 - Apply z-direction Gaussian blur with std = 1.0 px on objp at iter 20
+2025-07-27 20:37:40,482 - Apply hard threshold constraint with thresh = [0.98, 1.02] on obja at iter 20
+2025-07-27 20:37:40,483 - Iter: 20, Total Loss: 0.4439, loss_single: 0.4439, loss_poissn: 0.0000, loss_pacbed: 0.0000, loss_sparse: 0.0000, loss_simlar: 0.0000, in 19.753 sec
+2025-07-27 20:37:40,483 -  
+2025-07-27 20:37:40,665 - Saving summary figures for iter 20
+2025-07-27 20:37:45,486 - ### Finished 20 iterations, averaged iter_t = 20.695 with std = 3.571 ###
+2025-07-27 20:37:45,486 -  
+2025-07-27 20:37:45,492 - ### The PtyRADSolver is finished in 523.860 sec, or 8 min 43.860 sec ###
+2025-07-27 20:37:45,492 -  
+Sun Jul 27 20:37:48 EDT 2025
